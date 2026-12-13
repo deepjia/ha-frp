@@ -1,0 +1,31 @@
+name: Home FRP Client
+slug: home_frpc
+version: "0.2.0"
+description: Publish selected HTTP services through your own FRP server with TLS.
+arch: [amd64, aarch64]
+startup: application
+boot: manual
+init: false
+options:
+  channel: bundled
+  server: ""
+  port: 7000
+  token: ""
+  ca_der: ""
+  routes:
+    - name: ha
+      domain: ""
+      host: homeassistant
+      port: 8123
+schema:
+  channel: list(bundled|latest)
+  server: str
+  port: int(1,65535)
+  token: password
+  ca_der: str
+  routes:
+    - name: str
+      domain: str
+      host: str
+      port: int(1,65535)
+url: https://github.com/deepjia/ha-frp

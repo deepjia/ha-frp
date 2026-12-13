@@ -1,0 +1,18 @@
+configuration:
+  channel:
+    name: FRP 客户端版本
+    description: bundled 使用随应用安装的版本。latest 每次启动检查官方稳定版，失败时优先使用缓存。仅更新客户端。
+  server:
+    name: 服务端地址
+    description: 公网 IPv4 或直连域名，不带协议和端口。
+  port:
+    name: 服务端控制端口
+  token:
+    name: 认证令牌
+    description: 请使用服务端初始化生成的 64 位十六进制值。
+  ca_der:
+    name: 服务端证书
+    description: 粘贴初始化生成的单行 Base64 公钥证书。
+  routes:
+    name: HTTP 代理规则
+    description: 分别填写唯一名称、外部域名、内部主机和实际 HTTP 端口。

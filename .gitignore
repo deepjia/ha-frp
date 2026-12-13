@@ -1,0 +1,8 @@
+server/private/
+server/Caddyfile
+.env*
+*.key
+*.pem
+*.log
+__pycache__/
+.DS_Store

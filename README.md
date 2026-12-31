@@ -1,79 +1,73 @@
 <p align="center">
   <img src="docs/home-frp.svg" alt="Home FRP" width="104" height="104" />
 </p>
-<h1 align="center">Home FRP Client · 家庭服务远程访问</h1>
+<h1 align="center">Home FRP Client</h1>
+
+<p align="center"><a href="README.zh-CN.md">中文说明</a></p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdeepjia%2Fha-frp"><img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="① 添加应用仓库 · Add app repository" /></a>
+  <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdeepjia%2Fha-frp"><img src="https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg" alt="Add app repository" /></a>
   &nbsp;
-  <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=338a3707_home_frpc"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="② 打开 Home FRP Client · Show app" /></a>
+  <a href="https://my.home-assistant.io/redirect/supervisor_addon/?addon=338a3707_home_frpc"><img src="https://my.home-assistant.io/badges/supervisor_addon.svg" alt="Open Home FRP Client" /></a>
 </p>
 
-通过自己的服务器和域名，用 HTTPS 远程访问 Home Assistant。应用支持多个内网 HTTP 服务，每个服务可单独设置域名。通过 **Home Assistant 应用商店**安装，无需 HACS。
+Access Home Assistant and other local HTTP services over HTTPS using your own server and domain. Each service can have its own hostname. Install Home FRP Client from the **Home Assistant app store**. No HACS required.
 
-Access Home Assistant and other local HTTP services over HTTPS using your own server and domain. Install from the **Home Assistant app store**. No HACS required.
+## Quick start
 
-## 快速安装 · Quick start
-
-1. **[添加应用仓库](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdeepjia%2Fha-frp)**，在 Home Assistant 中确认添加。首次使用 My Home Assistant 时，填写平时能打开 HA 的地址。
-2. 等仓库加载完成，**[打开 Home FRP Client](https://my.home-assistant.io/redirect/supervisor_addon/?addon=338a3707_home_frpc)**，点「安装」。**服务器还没准备好，可以先装好，暂不启动。**
-3. [部署服务端](server/README.md) → [填写客户端配置](frp-client/DOCS.md) → 保存并启动。先用默认的 `bundled` 版本测试。
-
-**English** · Use the first button to add the repository and confirm in Home Assistant. Once loaded, use the second button to open **Home FRP Client** and select **Install**. You can leave it stopped until the server is ready.
+1. **[Add the app repository](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fdeepjia%2Fha-frp)** and confirm in Home Assistant. If this is your first time using My Home Assistant, enter the URL you normally use to reach your instance.
+2. Once the repository loads, **[open Home FRP Client](https://my.home-assistant.io/redirect/supervisor_addon/?addon=338a3707_home_frpc)** and select **Install**. Leave the app stopped until the server is ready.
+3. [Set up the server](server/README.md), then [configure the client](frp-client/DOCS.md). Save and start the app. Use the default `bundled` version for the first test.
 
 <details>
-<summary>按钮打不开、找不到应用？手动安装 · Manual installation</summary>
+<summary>Manual installation if the buttons do not work or the app is missing</summary>
 
-在 **设置 → 应用 → 应用商店（安装应用）→ 右上角菜单 → 仓库** 中添加以下地址。复制时保留原样，末尾不加斜杠。
+Go to **Settings → Apps → App store → ⋮ → Repositories** and add the following URL without a trailing slash.
 
 ```text
 https://github.com/deepjia/ha-frp
 ```
 
-返回商店，点菜单中的「检查更新」，搜索 **Home FRP Client**。已添加过仓库可直接搜索，无需重复添加。若安装失败，请检查 Supervisor 日志和 HA 到 Docker Hub、GitHub Releases 的连接。
+Return to the app store, select **Check for updates** and search for **Home FRP Client**. If you already added the repository, skip straight to the search. If installation fails, check the Supervisor logs and verify that Home Assistant can reach Docker Hub and GitHub Releases.
 
-In **Settings → Apps → App store → ⋮ → Repositories**, add the URL above. Check for updates and search for **Home FRP Client**.
-
-也可将仓库中的 `frp-client` 复制到 HA 的 `/addons/frp-client` 目录，再检查更新。请选择一种安装方式，避免重复启动。
+Alternatively, copy the `frp-client` directory from this repository to `/addons/frp-client` on your Home Assistant system and check for updates. Use only one installation method to avoid running duplicate clients.
 
 </details>
 
-## 安装前确认 · Requirements
+## Requirements
 
-| 项目 · Item | 说明 · Details |
+| Item | Details |
 | --- | --- |
-| 系统 · System | Home Assistant OS，需有应用商店和管理员权限 · App store and administrator access required |
-| 架构 · Architecture | amd64 / aarch64 · amd64 已通过构建测试，aarch64 尚未实测 |
-| 云端 · Server | 公网 Linux 主机、域名和 Docker Compose · Public Linux host, domain and Docker Compose |
-| 访问方式 · Access | 浏览器 HTTPS → Caddy → frps → 加密隧道 → frpc → 内网 HTTP 服务 |
-| 验证范围 · Tests | 已测试镜像构建、回环转发和证书拒绝。HA 真机安装和公网访问待验证。 |
+| System | Home Assistant OS with access to the app store and administrator privileges |
+| Architecture | amd64 and aarch64. The amd64 build was tested. The aarch64 build is unverified. |
+| Server | A public Linux host, a domain name and Docker Compose |
+| Traffic path | Browser over HTTPS → Caddy → frps → encrypted tunnel → frpc → local HTTP service |
+| Test coverage | Image builds, loopback forwarding and certificate rejection have been tested. Installation on physical Home Assistant hardware and access over the public internet remain unverified. |
 
-## 首次配置 · First setup
+## First setup
 
-在应用的「配置」页填写以下内容。服务端的 `private/pair.txt` 含有密钥，请勿公开。
+Enter the following values on the app’s **Configuration** tab. Keep the server’s `private/pair.txt` file private. It contains secrets.
 
-| 字段 · Field | 填写内容 · Value |
+| Field | Value |
 | --- | --- |
-| `server` / `port` | 云服务器公网 IP 或直连主机名，默认端口 `7000` · Direct server address and port |
-| `token` / `ca_der` | 分别复制配对文件中的两个值 · Copy both values from the pairing file |
-| `routes` | 第一条规则可用 `ha`、`ha.example.com`、`homeassistant` 和实际 HTTP 端口。替换示例域名，核实端口是 `80`、`8123` 或自定义值。 |
-| `channel` | 默认 `bundled`，也可选择 `latest` · Bundled or latest stable client |
+| `server` / `port` | The server’s public IP address or a hostname that resolves directly to it. The default port is `7000`. |
+| `token` / `ca_der` | Copy the corresponding values from the pairing file. |
+| `routes` | For the first route, use `ha`, `ha.example.com`, `homeassistant` and the actual local HTTP port. Replace the example domain and check whether the port is `80`, `8123` or a custom value. |
+| `channel` | Use `bundled` (default) or `latest`. |
 
-保存并启动后，确认日志显示登录和代理启动成功。关闭手机 Wi-Fi，验证 HTTPS 登录和实时状态，再开启「开机启动」。如遇 HTTP 400，请先看[可信代理与排错说明](frp-client/DOCS.md)。
+Save and start the app. Check the logs for a successful login and proxy startup. Turn off Wi-Fi on your phone and verify HTTPS login and live updates over mobile data before enabling **Start on boot**. For HTTP 400 errors, see [trusted proxies and troubleshooting](frp-client/DOCS.md).
 
-Save and start the app. Verify login and live updates over mobile data before enabling **Start on boot**.
+## Choose the client version
 
-## 客户端版本选择
+Select the FRP client version in the app configuration, save and restart the app. The startup log shows which version is running.
 
-在 HA 应用配置的「FRP 客户端版本」中选择并保存，重启应用生效。实际版本会显示在启动日志里。
-
-| 选项 | 行为 |
+| Channel | Behavior |
 | --- | --- |
-| bundled（默认） | 固定使用镜像自带的 frpc 0.72.1，与配套 frps 同版。启动时不查询 GitHub。 |
-| latest | 每次启动查询 fatedier/frp 官方稳定发行版，有更高版本才下载。运行中不主动重启。 |
+| `bundled` (default) | Uses frpc 0.72.1 from the image, matching the included frps version. It skips GitHub checks at startup. |
+| `latest` | Checks the official stable releases of fatedier/frp at startup and downloads a newer version if available. The app does not restart itself to update while running. |
 
-latest 需要能访问 GitHub API 和发行资源。它信任 GitHub 官方仓库的发行元数据，按架构选包并比对 SHA-256，检查版本号和配置语法后才切换。网络不可用或更新失败时，优先使用通过校验且比内置版新的缓存，否则使用内置版。缓存保存在应用私有数据中。
+The `latest` channel requires access to the GitHub API and release assets. It relies on release metadata from the official repository, selects the package for your architecture and verifies its SHA-256 checksum. It checks the version and configuration syntax before switching. If the network is unavailable or an update fails, the app uses a verified cached version newer than the bundled client when available. Otherwise it falls back to the bundled client. The cache lives in the app’s private data directory.
 
-此开关仅更新 frpc。云端 frps 与 HA 应用本身仍需单独升级。配置验证不保证新版本能与现有服务端通信。若升级后连接异常，选回 bundled 并重启。首次部署建议先用 bundled 跑通全链路。
+This setting updates only frpc. Update the server’s frps and the Home Assistant app separately. A valid configuration does not guarantee compatibility with your server. If the connection fails after an upgrade, switch back to `bundled` and restart. For a first deployment, verify the full connection with `bundled` before trying `latest`.
 
-[服务端部署、升级与回滚](server/README.md) · [客户端配置与排错](frp-client/DOCS.md) · [更新记录](frp-client/CHANGELOG.md) · [自动化测试](https://github.com/deepjia/ha-frp/actions)
+[Server deployment, upgrades and rollback](server/README.md) · [Client setup and troubleshooting](frp-client/DOCS.md) · [Changelog](frp-client/CHANGELOG.md) · [Automated tests](https://github.com/deepjia/ha-frp/actions)
